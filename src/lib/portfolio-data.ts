@@ -3,7 +3,7 @@ export const projects = [
   { id: 'golden-desserts', name: 'Golden Desserts', url: 'https://goldendesserts.com/', category: 'E-commerce', tone: 'rose' },
   { id: 'skillzify', name: 'Skillzify', url: 'https://skillzifi.com/', category: 'Education', tone: 'violet' },
   { id: 'sports-venting', name: 'Sports Venting', url: 'https://sportsventing.com/', category: 'Creative Websites', tone: 'orange' },
-  { id: 'funtology', name: 'Funtology Global Institute', url: 'https://react.customdev.solutions/funtology-global-institute', category: 'Education', tone: 'blue' },
+  { id: 'lom', name: 'LOM', url: 'https://react.customdev.solutions/prestige-pad-core-main/', category: 'Business Websites', tone: 'blue' },
   { id: 'qurama', name: 'Qurama', url: 'https://react.customdev.solutions/qurama', category: 'Creative Websites', tone: 'green' },
   { id: 'newyork-best-publisher', name: "New York's Best Publisher", url: 'https://newyorksbestpublisher.com/', category: 'Business Websites', tone: 'blue' },
   { id: 'neurix', name: 'Neurix Diagnostics', url: 'https://neurixdiagnostics.com/', category: 'Business Websites', tone: 'violet' },
@@ -30,6 +30,8 @@ export const designs = [
   { id: 'future-road', name: 'Future Road Constructions', category: 'Business', tone: 'orange', summary: 'Construction company site with services, projects, and quotes.', image: '/images/designs/future-road.jpg' },
   { id: 'winnovation', name: 'Winnovation Design', category: 'E-commerce', tone: 'violet', summary: '3D model marketplace with collections and creator tools.', image: '/images/designs/winnovation.jpg' },
   { id: 'peace-love-war', name: 'Peace, Love & War', category: 'Creative', tone: 'rose', summary: 'Author site with a cinematic story-led reading experience.', image: '/images/designs/peace-love-war.jpg' },
+  { id: 'sandra-delice', name: 'Sandra Delice', category: 'Fashion & Beauty', tone: 'rose', summary: 'Soft beauty storefront with product rituals, offers, and journal posts.', image: '/images/designs/sandra-delice.jpg' },
+  { id: 'aqesthetics', name: 'Aqesthetics', category: 'Fashion & Beauty', tone: 'green', summary: 'Natural beauty shop with category stories, products, and testimonials.', image: '/images/designs/aqesthetics.jpg' },
 ];
 export function filterDesigns(category: string) { return category === 'All Designs' ? designs : designs.filter(design => design.category === category); }
 export const skillGroups = [

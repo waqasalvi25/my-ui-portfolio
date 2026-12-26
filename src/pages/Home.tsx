@@ -5,7 +5,6 @@ import {
   ArrowDown,
   Download,
   Github,
-  MapPin,
   Menu,
   X,
   Code2,
@@ -57,7 +56,7 @@ export default function Home() {
     title: "Waqas Alvi — UI/UX Designer & Frontend Developer",
     // title: "Waqas Alvi — Frontend Developer & UI/UX Designer",
     description:
-      "Thoughtful design. Exceptional development. Explore the work of Waqas Alvi, a Frontend Developer & UI/UX Designer based in Karachi, Pakistan.",
+      "Thoughtful design. Exceptional development. Explore the work of Waqas Alvi, a Frontend Developer & UI/UX Designer.",
   });
 
   const page = useRef<HTMLDivElement>(null);
@@ -89,7 +88,7 @@ export default function Home() {
           ease: "power4.out",
           delay: 0.25,
         });
-        gsap.from(".sculpture-image", { scale: 0.82, opacity: 0, duration: 1.5, ease: "power2.out" });
+        gsap.from(".sculpture-image", { scale: 0.82, opacity: 0, duration: 1.5, ease: "power2.out", clearProps: "transform" });
         gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
           gsap.from(el, {
             y: 35,
@@ -162,9 +161,6 @@ export default function Home() {
         <section id="home" className="hero section-shell">
           <div className="hero-topline hero-reveal">
             <span className="eyebrow">INDEPENDENT DESIGNER & DEVELOPER</span>
-            <span className="location">
-              <MapPin size={13} /> Karachi, Pakistan
-            </span>
           </div>
           <div className="hero-main">
             <div className="hero-copy">
@@ -209,7 +205,6 @@ export default function Home() {
                 <br />
                 <span>OF DESIGN & CODE</span>
               </div>
-              <div className="art-coordinate">24.8607° N · 67.0011° E</div>
             </div>
           </div>
           <div className="hero-name" aria-label="Waqas Alvi">
@@ -551,7 +546,6 @@ export default function Home() {
               </a>
               <div className="contact-details">
                 <a href="tel:+923423391289">+92 342 3391289</a>
-                <span>Karachi, Pakistan</span>
               </div>
               <div className="socials">
                 <a href="https://github.com/waqasalvi25" target="_blank" rel="noopener noreferrer">

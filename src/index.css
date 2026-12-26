@@ -100,9 +100,10 @@ button {
   overflow: hidden;
 }
 .section-shell {
-  max-width: 1440px;
-  padding-left: 6.25%;
-  padding-right: 6.25%;
+  max-width: none;
+  width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
   margin: auto;
 }
 .scroll-progress {
@@ -118,7 +119,7 @@ button {
 }
 .site-header {
   height: 88px;
-  padding: 0 6.25%;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -191,12 +192,6 @@ button {
   color: var(--muted-foreground);
   font-size: 10px;
   letter-spacing: 1.6px;
-}
-.location {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  letter-spacing: 0.3px;
 }
 .hero-main {
   display: grid;
@@ -295,24 +290,31 @@ h1 {
   position: relative;
   min-width: 0;
   margin-top: -35px;
-  margin-right: -40px;
+  margin-right: 0;
 }
 .sculpture-image {
-  width: 110%;
+  width: 92%;
   max-width: none;
   position: absolute;
-  left: -5%;
-  top: -20px;
+  left: 4%;
+  top: 8px;
   mix-blend-mode: screen;
   mask-image: radial-gradient(ellipse, black 42%, transparent 72%);
 }
 .orbit-canvas {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 46%;
+  width: min(108%, 700px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
   z-index: 1;
+  pointer-events: none;
 }
 .orbit-canvas canvas {
   display: block;
+  width: 100%;
+  height: 100%;
 }
 .art-note {
   position: absolute;
@@ -330,15 +332,6 @@ h1 {
   left: -22px;
   color: var(--primary);
   font-size: 19px;
-}
-.art-coordinate {
-  position: absolute;
-  right: -12px;
-  top: 52%;
-  transform: rotate(90deg);
-  font-size: 8px;
-  letter-spacing: 1.7px;
-  color: var(--muted-foreground);
 }
 .hero-name {
   display: flex;
@@ -897,8 +890,8 @@ h2 {
 }
 .development-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
 }
 .website-preview {
   display: block;
@@ -1382,10 +1375,9 @@ h2 {
   gap: 12px;
   color: var(--foreground);
 }
-@media (min-width: 1500px) {
-  .site-header {
-    padding-left: calc((100vw - 1260px) / 2);
-    padding-right: calc((100vw - 1260px) / 2);
+@media (max-width: 1100px) {
+  .development-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 1000px) {
@@ -1412,9 +1404,6 @@ h2 {
   .site-header {
     padding-left: 5%;
     padding-right: 5%;
-  }
-  .art-coordinate {
-    display: none;
   }
   .about-grid {
     gap: 40px;
@@ -1494,13 +1483,6 @@ h2 {
     font-size: 7px;
     letter-spacing: 1px;
   }
-  .location {
-    font-size: 8px;
-    gap: 4px;
-  }
-  .location svg {
-    width: 10px;
-  }
   .hero-main {
     grid-template-columns: 1fr;
     padding-top: 36px;
@@ -1542,12 +1524,16 @@ h2 {
   .sculpture-image {
     height: 360px;
     width: 360px;
-    left: 50%;
+    left: calc(50% - 180px);
     top: -30px;
-    transform: translateX(-50%);
   }
   .orbit-canvas {
-    inset: 0 20px;
+    left: 50%;
+    top: 46%;
+    width: 390px;
+    height: 390px;
+    aspect-ratio: auto;
+    transform: translate(-50%, -50%);
   }
   .art-note {
     left: 10%;
@@ -1839,9 +1825,6 @@ h2 {
   }
 }
 @media (max-width: 380px) {
-  .hero-topline .location {
-    display: none;
-  }
   .hero-actions {
     gap: 14px;
   }
@@ -2059,5 +2042,69 @@ h2 {
   }
   .design-lightbox-scroll {
     max-height: calc(90vh - 108px);
+  }
+}
+.development-card .website-preview {
+  height: 340px;
+  padding: 16px 14px 0;
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--project-tone, var(--art-violet)) 28%, var(--card));
+}
+.development-card .real-preview {
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.development-card .preview-scroll {
+  box-shadow: 0 10px 24px oklch(0 0 0 / 0.22);
+}
+.development-card .preview-browser-bar {
+  height: 20px;
+  padding: 0 8px;
+  gap: 4px;
+}
+.development-card .preview-browser-bar i {
+  width: 5px;
+  height: 5px;
+}
+.development-card .preview-browser-bar span {
+  font-size: 8px;
+  letter-spacing: 0.3px;
+}
+.development-card .website-arrow {
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  right: 12px;
+  bottom: 12px;
+}
+.development-info {
+  padding-top: 14px;
+}
+.development-info h3 {
+  font-size: 16px;
+  margin: 6px 0;
+}
+.development-info p {
+  font-size: 10px;
+  line-height: 1.55;
+}
+@media (max-width: 1100px) {
+  .development-card .website-preview {
+    height: 380px;
+    padding: 20px 16px 0;
+  }
+  .development-info h3 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .development-card .website-preview {
+    height: 340px;
+    padding: 18px 14px 0;
+  }
+  .development-info h3 {
+    font-size: 20px;
   }
 }
